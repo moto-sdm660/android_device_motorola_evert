@@ -46,6 +46,9 @@ DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/evert_manifest.xml
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
+# Only print critical messages on consoles: a boot log storm on a slow
+# console stalls printk with interrupts off. The log buffer keeps everything.
+BOARD_KERNEL_CMDLINE += loglevel=3
 TARGET_KERNEL_CONFIG := \
     vendor/sdm660-perf_defconfig \
     vendor/ext_config/moto-sdm660.config \
