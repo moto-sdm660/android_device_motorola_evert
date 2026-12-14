@@ -49,6 +49,9 @@ BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 # Only print critical messages on consoles: a boot log storm on a slow
 # console stalls printk with interrupts off. The log buffer keeps everything.
 BOARD_KERNEL_CMDLINE += loglevel=3
+# The evert kernel branch (lineage-24.0-evert: lineage-24.0 plus the evert
+# device tree) lives in its own path, so payton and evert build side by side
+TARGET_KERNEL_SOURCE := kernel/motorola/sdm660-evert
 TARGET_KERNEL_CONFIG := \
     vendor/sdm660-perf_defconfig \
     vendor/ext_config/moto-sdm660.config \
